@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicLauncher - Your Music Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            to { text-shadow: 0 0 30px rgba(255,107,107,0.8), 0 0 40px rgba(78,205,196,0.6); }
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 20px 60px 20px 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .platform-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .platform-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, rgba(255,255,255,0.7));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .platform-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .action-btn {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .action-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .recent-tracks {
+            margin-top: 40px;
+        }
+
+        .recent-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .track-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .track-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .track-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .track-artist {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 15px;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin: 0 auto;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .platforms {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">🎵 MusicLauncher</h1>
+            <p>Launch your favorite music instantly</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Search for songs, artists, albums..." id="searchInput">
+            <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <div class="platforms">
+            <div class="platform-card" data-platform="spotify">
+                <div class="platform-icon">
+                    <i class="fab fa-spotify"></i>
+                </div>
+                <div class="platform-name">Spotify</div>
+                <div>Open Spotify</div>
+            </div>
+            <div class="platform-card" data-platform="youtube">
+                <div class="platform-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <div class="platform-name">YouTube Music</div>
+                <div>Play on YouTube</div>
+            </div>
+            <div class="platform-card" data-platform="apple">
+                <div class="platform-icon">
+                    <i class="fab fa-apple"></i>
+                </div>
+                <div class="platform-name">Apple Music</div>
+                <div>Apple Music</div>
+            </div>
+            <div class="platform-card" data-platform="soundcloud">
+                <div class="platform-icon">
+                    <i class="fab fa-soundcloud"></i>
+                </div>
+                <div class="platform-name">SoundCloud</div>
+                <div>Discover new music</div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="action-btn" onclick="shufflePlay()">
+                <i class="fas fa-random action-icon"></i>
+                <span>Shuffle</span>
+            </div>
+            <div class="action-btn" onclick="showFavorites()">
+                <i class="fas fa-heart action-icon"></i>
+                <span>Favorites</span>
+            </div>
+            <div class="action-btn" onclick="recentlyPlayed()">
+                <i class="fas fa-history action-icon"></i>
+                <span>Recent</span>
+            </div>
+            <div class="action-btn" onclick="newReleases()">
+                <i class="fas fa-star action-icon"></i>
+                <span>New Releases</span>
+            </div>
+        </div>
+
+        <div class="recent-tracks">
+            <h2 class="recent-title">Quick Play</h2>
+            <div class="tracks-grid" id="tracksGrid">
+                <!-- Tracks will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample tracks data
+        const sampleTracks = [
+            { title: "Blinding Lights", artist: "The Weeknd", platform: "spotify" },
+            { title: "Levitating", artist: "Dua Lipa", platform: "youtube" },
+            { title: "Watermelon Sugar", artist: "Harry Styles", platform: "apple" },
+            { title: "Bad Habits", artist: "Ed Sheeran", platform: "spotify" },
+            { title: "Stay", artist: "The Kid LAROI", platform: "youtube" },
+            { title: "Good 4 U", artist: "Olivia Rodrigo", platform: "spotify" }
+        ];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            populateTracks();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Search functionality
+            document.getElementById('searchBtn').addEventListener('click', handleSearch);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleSearch();
+            });
+
+            // Platform cards
+            document.querySelectorAll('.platform-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const platform = this.dataset.platform;
+                    launchPlatform(platform);
+                });
+            });
+        }
+
+        function populateTracks() {
+            const tracksGrid = document.getElementById('tracksGrid');
+            tracksGrid.innerHTML = sampleTracks.map(track => `
+                <div class="track-card" onclick="playTrack('${track.title}', '${track.artist}')">
+                    <div class="track-title">${track.title}</div>
+                    <div class="track-artist">${track.artist}</div>
+                    <button class="play-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                // Simulate search - in real app, this would search APIs
+                alert(`Searching for "${query}" across all platforms...`);
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(query + ' music')}`, '_blank');
+            }
+        }
+
+        function launchPlatform(platform) {
+            const urls = {
+                spotify: 'https://open.spotify.com',
+                youtube: 'https://music.youtube.com',
+                apple: 'https://music.apple.com',
+                soundcloud: 'https://soundcloud.com'
+            };
+            window.open(urls[platform], '_blank');
+        }
+
+        function playTrack(title, artist) {
+            // Simulate playing track
+            const query = `${title} ${artist}`;
+            window.open(`https://music.youtube.com/search?q=${encodeURIComponent(query)}`, '_blank');
+        }
+
+        function shufflePlay() {
+            alert('🎵 Shuffling your library...');
+            window.open('https://music.youtube.com/playlist?list=OLAK5uy_mNHgPeZGm_LUhfGCMHbJ6UnfKVFnlvYFw', '_blank');
+        }
+
+        function showFavorites() {
+            alert('❤️ Loading your favorites...');
+        }
+
+        function recentlyPlayed() {
+            alert('⏳ Loading recently played tracks...');
+        }
+
+        function newReleases() {
+            alert('⭐ Loading new releases...');
+        }
+
+        // Add some interactive animations
+        document.querySelectorAll('.platform-card, .track-card, .action-btn').forEach(el => {
+            el.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });s
+            el.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
